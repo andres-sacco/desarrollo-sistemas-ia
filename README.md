@@ -1,6 +1,9 @@
 # Desarrollo de sistemas de IA: material de la cursada
 
-Material armado a partir de `../Desarrollo de sistemas de IA temario detallado.md`, con el estilo de las clases `M1_Cxxx`.
+Material armado a partir del temario, con el estilo de las clases `M1_Cxxx`.
+
+- `Desarrollo de sistemas de IA temario detallado.md`: el temario, con el cronograma de 16 semanas, los laboratorios, las evaluaciones y la bibliografía.
+- `Revision_material_DSIA.md`: la revisión del material contra los contenidos mínimos, con los cambios aplicados y el cambio de cronograma.
 
 ## Contenido
 
