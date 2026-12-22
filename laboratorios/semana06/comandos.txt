@@ -1,0 +1,32 @@
+# Al contenedor
+# Dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py contrato.py modelo.joblib ./
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# Terminal
+docker build -t conecta-api:1.0 .
+docker run -d -p 8000:8000 --name conecta conecta-api:1.0
+curl -X POST localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"tipo": "corte", "plan": "hogar", "zona": "sur",
+       "antiguedad_meses": 14, "reclamos_previos": 3,
+       "red_degradada": 1}'
+# {"urgente":true,"probabilidad":0.934}
+
+# Versionar los datos con DVC
+pip install dvc
+dvc init                                  # crea .dvc/ en el repositorio
+dvc remote add -d almacen /srv/dvc-conecta  # o s3://, gs://, ssh://
+dvc add data/reclamos.csv                 # crea data/reclamos.csv.dvc
+git add data/reclamos.csv.dvc data/.gitignore .dvc/config
+git commit -m "Datos de entrenamiento, versión 1"
+dvc push                                  # sube los datos al remoto
+
+# En otra máquina o en el CI
+git clone <repositorio> && cd conecta
+dvc pull                                  # baja la versión que pide el commit

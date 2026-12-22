@@ -1,0 +1,18 @@
+# Estructura del proyecto
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install pandas scikit-learn mlflow fastapi
+pip freeze > requirements.txt
+
+mkdir -p data/raw data/processed notebooks src tests docs models
+git init
+git add . && git commit -m "Estructura inicial"
+
+# proyecto/
+#   data/raw/        datos originales, nunca se editan
+#   data/processed/  datos limpios generados por código
+#   notebooks/       exploración
+#   src/             código del sistema
+#   tests/           pruebas automáticas
+#   docs/            informes, diagramas y ADR
+#   models/          artefactos (fuera de Git)

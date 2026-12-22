@@ -1,0 +1,15 @@
+# SPARQL y Cypher
+# SPARQL sobre RDF
+PREFIX c: <http://conecta.example/kg#>
+SELECT ?cliente ?barrio WHERE {
+  ?cliente c:viveEn ?barrio .
+  ?barrio  c:servidoPor ?nodo .
+  ?nodo    c:tieneIncidente ?inc .
+  ?inc     c:estado "abierto" .
+}
+
+// Cypher sobre un grafo de propiedades
+MATCH (c:Cliente)-[:VIVE_EN]->(b:Barrio)
+      -[:SERVIDO_POR]->(n:Nodo)-[:TIENE_INCIDENTE]->(i:Incidente)
+WHERE i.estado = 'abierto'
+RETURN c.nombre, b.nombre
